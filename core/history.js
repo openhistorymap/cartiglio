@@ -31,6 +31,13 @@ export class History {
     return this;
   }
 
+  // A raster patch whose "before" values the caller kept (a brush stroke copies the raster at its
+  // start and records only the rectangle it changed).
+  rasterPatch(name, x0, y0, w, h, before) {
+    if (this.cur) this.cur.rasters.push({ name, x0, y0, w, h, before });
+    return this;
+  }
+
   value(obj, key) { if (this.cur) this.cur.values.push({ obj, key, before: obj[key] }); return this; }
 
   commit() {

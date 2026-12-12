@@ -41,7 +41,7 @@ export const POINT_TYPES = [
   { type: 'church', tags: { amenity: 'place_of_worship', religion: 'christian' }, icon: '✝', label: { en: 'Church', it: 'Chiesa' } },
   { type: 'monastery', tags: { amenity: 'monastery' }, icon: '⛪', label: { en: 'Monastery', it: 'Monastero' } },
   { type: 'tower', tags: { man_made: 'tower', 'tower:type': 'defensive' }, icon: '♖', label: { en: 'Tower', it: 'Torre' } },
-  { type: 'gate', tags: { barrier: 'city_wall', historic: 'city_gate' }, icon: '⊓', label: { en: 'City gate', it: 'Porta' } },
+  { type: 'gate', tags: { historic: 'city_gate', barrier: 'gate' }, icon: '⊓', label: { en: 'City gate', it: 'Porta' } },
   { type: 'bridge', tags: { man_made: 'bridge' }, icon: '⌒', label: { en: 'Bridge', it: 'Ponte' } },
   { type: 'mine', tags: { man_made: 'adit', resource: 'ore' }, icon: '⚒', label: { en: 'Mine', it: 'Miniera' } },
   { type: 'battlefield', tags: { historic: 'battlefield' }, icon: '⚔', label: { en: 'Battlefield', it: 'Campo di battaglia' } },

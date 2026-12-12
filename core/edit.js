@@ -123,19 +123,20 @@ export class Topo {
   }
 
   // Snap a position to a vertex or an edge within `tol` (degrees). Points snap to points too.
-  snap(p, tol, { layers, excludeId, points = true } = {}) {
+  snap(p, tol, { layers, excludeId, points = true, skipKey, edges = true } = {}) {
     let best = null;
     const ls = layers ? layers.map((n) => this.world.layers.get(n)).filter(Boolean) : this.layers(points);
     for (const l of ls) {
       for (const f of l.fc.features) {
         if (f.id === excludeId || !f.geometry) continue;
         for (const o of positions(f)) {
+          if (skipKey && this.key(o.pos) === skipKey) continue;
           const d = Math.hypot(o.pos[0] - p[0], o.pos[1] - p[1]);
           if (d <= tol && (!best || best.kind !== 'vertex' || d < best.d)) best = { kind: 'vertex', d, pos: o.pos.slice(), key: this.key(o.pos), layer: l.name, id: f.id };
         }
       }
     }
-    if (best) return best;
+    if (best || !edges) return best || { kind: 'none', pos: this.round(p) };
     for (const l of this.layers()) {
       if (layers && !layers.includes(l.name)) continue;
       for (const f of l.fc.features) {

@@ -16,13 +16,13 @@ Nothing here has been deployed or registered yet. The steps below need the owner
 ## 1. Register the GitHub App
 
 On GitHub: **Settings → Developer settings → GitHub Apps → New GitHub App** (for the organisation:
-`https://github.com/organizations/openfantasymap/settings/apps/new`).
+`https://github.com/organizations/openhistorymap/settings/apps/new`).
 
 | Setting | Value |
 |---|---|
 | GitHub App name | `Cartiglio` (must be unique on GitHub; e.g. `Cartiglio map editor`) |
-| Homepage URL | where the editor is served, e.g. `https://cartiglio.fantasymaps.org/` |
-| Callback URL | the editor's page URL, exactly as served: `https://cartiglio.fantasymaps.org/` — add a second one for local work: `http://127.0.0.1:8000/` |
+| Homepage URL | where the editor is served: `https://www.openhistorymap.org/cartiglio/` (GitHub Pages of openhistorymap/cartiglio) |
+| Callback URL | the editor's page URL, exactly as served: `https://www.openhistorymap.org/cartiglio/` — add a second one for local work: `http://127.0.0.1:8000/` |
 | Expire user authorization tokens | **on** (8-hour tokens with refresh tokens; the proxy refreshes them) |
 | Request user authorization (OAuth) during installation | on (install and sign in in one step) |
 | Enable Device Flow | off |
@@ -86,7 +86,7 @@ token fields of GitHub's answer; never logs codes or tokens.
 
 Any static host. Two options:
 
-**GitHub Pages** (once the repository is published, e.g. `openfantasymap/cartiglio`): enable Pages
+**GitHub Pages** (`openhistorymap/cartiglio`, served at `https://www.openhistorymap.org/cartiglio/` by `.github/workflows/pages.yml`): enable Pages
 on the default branch, root folder. The page is then at
 `https://openfantasymap.github.io/cartiglio/` — use that exact URL as the app's callback URL, and
 keep `https://openfantasymap.github.io` in `ALLOWED_ORIGINS`.

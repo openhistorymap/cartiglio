@@ -114,3 +114,8 @@ and Open Sans glyphs (OFL). The terrain conditioning follows Barnes, Lehman and 
 *Priority-Flood* (2014). Georeference annotations follow the IIIF Georeference Extension as used by
 Allmaps. The test fixture is a trimmed copy of `openfantasymap/maps-planetos` (fan cartography;
 the world belongs to its author, see its `timeline.json`).
+
+## Licence
+
+Cartiglio is free software under the GNU General Public License, version 3 or (at your option) any
+later version (`LICENSE`). **Use it:** https://www.openhistorymap.org/cartiglio/

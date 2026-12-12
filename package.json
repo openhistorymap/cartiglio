@@ -3,9 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "description": "A vector map editor for fantasy worlds (OpenFantasyMap) and for transcribing historical maps (OpenHistoricalMap), with GitHub as the storage.",
+  "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
     "test": "node --import ./test/setup.mjs --test --test-reporter=spec \"test/*.test.mjs\""
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

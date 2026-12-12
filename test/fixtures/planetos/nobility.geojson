@@ -1,0 +1,235 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.69921875,
+     76.26869465080624
+    ]
+   },
+   "properties": {
+    "wikiKey": "Night%27s_Watch",
+    "seatKey": "Castle_Black",
+    "img": "black_flag.png",
+    "isGreat": true,
+    "chapters_start": 0,
+    "chapters_end": 999
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.3251953125,
+     66.24916310923315
+    ]
+   },
+   "properties": {
+    "wikiKey": "House_Stark",
+    "seatKey": "Winterfell",
+    "img": "https://awoiaf.westeros.org/images/thumb/5/51/House_Stark.PNG/90px-House_Stark.PNG",
+    "isGreat": true,
+    "chapters_start": 0,
+    "chapters_end": 118,
+    "episodes_start": 0,
+    "episodes_end": 14
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.3251953125,
+     66.24916310923315
+    ]
+   },
+   "properties": {
+    "wikiKey": "House_Greyjoy",
+    "seatKey": "Winterfell",
+    "img": "https://awoiaf.westeros.org/images/thumb/f/f3/Greyjoy_coat_sigil.png/120px-Greyjoy_coat_sigil.png",
+    "isGreat": true,
+    "chapters_start": 119,
+    "chapters_end": 138,
+    "episodes_start": 15,
+    "episodes_end": 18
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -102.5830078125,
+     67.42436394630637
+    ]
+   },
+   "properties": {
+    "wikiKey": "House_Bolton",
+    "seatKey": "Dreadfort",
+    "img": "https://awoiaf.westeros.org/images/thumb/7/76/Bolton.png/50px-Bolton.png",
+    "isGreat": false,
+    "chapters_start": 0,
+    "chapters_end": 195
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -102.5830078125,
+     67.42436394630637
+    ]
+   },
+   "properties": {
+    "wikiKey": "House_Bolton",
+    "seatKey": "Dreadfort",
+    "img": "https://awoiaf.westeros.org/images/thumb/7/76/Bolton.png/50px-Bolton.png",
+    "isGreat": true,
+    "chapters_start": 196,
+    "chapters_end": 307,
+    "episodes_start": 19,
+    "episodes_end": 41
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.3251953125,
+     66.24916310923315
+    ]
+   },
+   "properties": {
+    "wikiKey": "House_Bolton",
+    "seatKey": "Winterfell",
+    "img": "https://awoiaf.westeros.org/images/thumb/7/76/Bolton.png/50px-Bolton.png",
+    "isGreat": true,
+    "chapters_start": 308,
+    "chapters_end": 999,
+    "episodes_start": 42,
+    "episodes_end": 57
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -102.5830078125,
+     67.42436394630637
+    ]
+   },
+   "properties": {
+    "wikiKey": "House_Bolton",
+    "seatKey": "Dreadfort",
+    "img": "https://awoiaf.westeros.org/images/thumb/7/76/Bolton.png/50px-Bolton.png",
+    "isGreat": false,
+    "chapters_start": 308,
+    "chapters_end": 999,
+    "episodes_start": 42,
+    "episodes_end": 99
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.3251953125,
+     66.24916310923315
+    ]
+   },
+   "properties": {
+    "wikiKey": "House_Stark",
+    "seatKey": "Winterfell",
+    "img": "https://awoiaf.westeros.org/images/thumb/5/51/House_Stark.PNG/90px-House_Stark.PNG",
+    "isGreat": true,
+    "chapters_start": 999,
+    "chapters_end": 999,
+    "episodes_start": 58,
+    "episodes_end": 99
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -128.291015625,
+     22.28909641872304
+    ]
+   },
+   "properties": {
+    "wikiKey": "House_Tully",
+    "seatKey": "Riverrun",
+    "img": "https://awoiaf.westeros.org/images/thumb/2/23/House_Tully.PNG/112px-House_Tully.PNG",
+    "isGreat": true,
+    "chapters_start": 0,
+    "chapters_end": 137
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -128.291015625,
+     22.28909641872304
+    ]
+   },
+   "properties": {
+    "wikiKey": "House_Tully",
+    "seatKey": "Riverrun",
+    "img": "https://awoiaf.westeros.org/images/thumb/2/23/House_Tully.PNG/112px-House_Tully.PNG",
+    "isGreat": false,
+    "chapters_start": 138,
+    "chapters_end": 268,
+    "episodes_start": 99,
+    "episodes_end": 99
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -114.404296875,
+     18.25021997706559
+    ]
+   },
+   "properties": {
+    "wikiKey": "House_Baelish_of_Harrenhal",
+    "seatKey": "Harrenhal",
+    "img": "https://awoiaf.westeros.org/images/thumb/1/13/House_Baelish.PNG/90px-House_Baelish.PNG",
+    "isGreat": true,
+    "chapters_start": 138,
+    "chapters_end": 999,
+    "episodes_start": 99,
+    "episodes_end": 99
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -102.4951171875,
+     31.76553740948437
+    ]
+   },
+   "properties": {
+    "wikiKey": "House_Arryn",
+    "seatKey": "Eyrie",
+    "img": "https://awoiaf.westeros.org/images/thumb/b/be/House_Arryn.PNG/112px-House_Arryn.PNG",
+    "isGreat": true
+   }
+  }
+ ]
+}

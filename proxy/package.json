@@ -1,0 +1,9 @@
+{
+  "name": "cartiglio-token-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Exchanges GitHub App OAuth codes for user tokens; no storage, no dependencies.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}

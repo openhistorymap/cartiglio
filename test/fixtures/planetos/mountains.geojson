@@ -1,0 +1,34 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       178.678964774,
+       -70.233281257
+      ],
+      [
+       155.194723313,
+       -79.329581579
+      ],
+      [
+       169.802706551,
+       -74.905421816
+      ],
+      [
+       178.678964774,
+       -70.233281257
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "The Red Waste"
+   }
+  }
+ ]
+}

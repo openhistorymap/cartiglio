@@ -39,7 +39,7 @@ export class Topo {
   }
 
   // Move a vertex everywhere it is used. Returns the touched { layer, id } list.
-  moveVertex(key, to, { history, includePoints = true } = {}) {
+  moveVertex(key, to, { history, includePoints = false } = {}) {
     const p = this.round(to);
     const occ = this.occurrences(key, { includePoints });
     for (const o of occ) history?.touch(o.layer, o.feature.id);
@@ -56,6 +56,28 @@ export class Topo {
       this.world.layer(o.layer).dirty = true;
     }
     return occ.map((o) => ({ layer: o.layer, id: o.feature.id }));
+  }
+
+  // Move a point feature. Line vertices at the same place (a road snapped to a town) follow it;
+  // polygon vertices (a border that happens to pass there) do not.
+  movePoint(layerName, id, to, { history } = {}) {
+    const f = this.world.features(layerName).find((x) => x.id === id);
+    if (!f || f.geometry?.type !== 'Point') return [];
+    const key = this.key(f.geometry.coordinates);
+    const p = this.round(to);
+    const touched = [{ layer: layerName, id }];
+    history?.touch(layerName, id);
+    f.geometry.coordinates = p.slice();
+    this.world.layer(layerName).dirty = true;
+    for (const l of this.layers()) {
+      for (const g of l.fc.features) {
+        if (!/LineString/.test(g.geometry?.type || '')) continue;
+        let hit = false;
+        for (const part of linearParts(g.geometry)) part.coords.forEach((c, i) => { if (this.key(c) === key) { if (!hit) history?.touch(l.name, g.id); hit = true; part.coords[i] = p.slice(); } });
+        if (hit) { touched.push({ layer: l.name, id: g.id }); l.dirty = true; }
+      }
+    }
+    return touched;
   }
 
   // Insert a vertex on every segment a–b (in either direction).

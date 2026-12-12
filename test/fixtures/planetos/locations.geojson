@@ -1,0 +1,405 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.685546875,
+     76.36226181822974
+    ]
+   },
+   "properties": {
+    "key": "Westwatch-by-the-Bridge",
+    "name": "Westwatch-by-the-Bridge",
+    "title": "1: Westwatch-by-the-Bridge",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Westwatch-by-the-Bridge"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -116.54296875,
+     76.37261948220728
+    ]
+   },
+   "properties": {
+    "key": "Shadow_Tower",
+    "name": "Shadow Tower",
+    "title": "2: Shadow Tower",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Shadow_Tower"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -115.13671875,
+     76.38296942847462
+    ]
+   },
+   "properties": {
+    "key": "Sentinel_Stand",
+    "name": "Sentinel Stand",
+    "title": "3: Sentinel Stand",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Sentinel_Stand"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -113.7744140625,
+     76.31035754301745
+    ]
+   },
+   "properties": {
+    "key": "Greyguard",
+    "name": "Greyguard",
+    "title": "4: Greyguard",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Greyguard"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -112.4560546875,
+     76.42429214465984
+    ]
+   },
+   "properties": {
+    "key": "Stonedoor",
+    "name": "Stonedoor",
+    "title": "5: Stonedoor",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Stonedoor"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -111.533203125,
+     76.39331166244496
+    ]
+   },
+   "properties": {
+    "key": "Hoarfrost_Hill",
+    "name": "Hoarfrost Hill",
+    "title": "6: Hoarfrost Hill",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Hoarfrost_Hill"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -110.4345703125,
+     76.37261948220728
+    ]
+   },
+   "properties": {
+    "key": "Icemark",
+    "name": "Icemark",
+    "title": "7: Icemark",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Icemark"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -109.5556640625,
+     76.33114246585924
+    ]
+   },
+   "properties": {
+    "key": "Nightfort",
+    "name": "Nightfort",
+    "title": "8: Nightfort",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Nightfort"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -108.8525390625,
+     76.28954161916204
+    ]
+   },
+   "properties": {
+    "key": "Deep_Lake",
+    "name": "Deep Lake",
+    "title": "9: Deep Lake",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Deep_Lake"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.8857421875,
+     76.2791220182665
+    ]
+   },
+   "properties": {
+    "key": "Queensgate",
+    "name": "Queensgate",
+    "title": "10: Queensgate",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Queensgate"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.69921875,
+     76.26869465080624
+    ]
+   },
+   "properties": {
+    "key": "Castle_Black",
+    "name": "Castle Black",
+    "title": "11: Castle Black",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Castle_Black"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.732421875,
+     76.2059670431415
+    ]
+   },
+   "properties": {
+    "key": "Oakenshield_(Wall)",
+    "name": "Oakenshield (Wall)",
+    "title": "12: Oakensheild",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Oakenshield_(Wall)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.8974609375,
+     76.18499546094715
+    ]
+   },
+   "properties": {
+    "key": "Woodswatch-by-the-Pool",
+    "name": "Woodswatch-by-the-Pool",
+    "title": "13: Woodswatch-by-the-Pool",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Woodswatch-by-the-Pool"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -103.7109375,
+     76.16399261609192
+    ]
+   },
+   "properties": {
+    "key": "Sable_Hall",
+    "name": "Sable Hall",
+    "title": "14: Sable Hall",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Sable_Hall"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -102.48046875,
+     76.1113484424047
+    ]
+   },
+   "properties": {
+    "key": "Rimegate",
+    "name": "Rimegate",
+    "title": "15: Rimegate",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Rimegate"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -101.689453125,
+     76.12189296324114
+    ]
+   },
+   "properties": {
+    "key": "Long_Barrow",
+    "name": "Long Barrow",
+    "title": "16: Long Barrow",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Long_Barrow"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.810546875,
+     76.06909176390043
+    ]
+   },
+   "properties": {
+    "key": "Torches",
+    "name": "Torches",
+    "title": "17: Torches",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Torches"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.1513671875,
+     76.03731657616542
+    ]
+   },
+   "properties": {
+    "key": "Greenguard",
+    "name": "Greenguard",
+    "title": "18: Greenguard",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Greenguard"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.5361328125,
+     76.1744979490871
+    ]
+   },
+   "properties": {
+    "key": "Eastwatch-by-the-Sea",
+    "name": "Eastwatch-by-the-Sea",
+    "title": "19: Eastwatch-by-the-Sea",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Eastwatch-by-the-Sea"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -117.8173828125,
+     25.24469595130604
+    ]
+   },
+   "properties": {
+    "key": "BWB_Hideout",
+    "name": "BWB Hideout",
+    "title": "20: Brotherhood Without Banners hideout",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/A_Feast_for_Crows-Chapter_42"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.2998046875,
+     25.00597265623918
+    ]
+   },
+   "properties": {
+    "key": "Inn_of_the_Kneeling_Man",
+    "name": "Inn of the Kneeling Man",
+    "title": "21: Inn of the Kneeling Man",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Inn_of_the_Kneeling_Man"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -114.4775390625,
+     23.03929774776972
+    ]
+   },
+   "properties": {
+    "key": "Lord_Harroway%27s_Town",
+    "name": "Lord Harroway%27s Town",
+    "title": "22: Lord Harroway's Town",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Lord_Harroway%27s_Town"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -126.2548828125,
+     23.40276490540795
+    ]
+   },
+   "properties": {
+    "key": "They_Lay_With_Lions",
+    "name": "They Lay With Lions",
+    "title": "23: Inn (They Lay with Lions)",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/A_Storm_of_Swords-Chapter_1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.6953125,
+     22.59372606392931
+    ]
+   },
+   "properties": {
+    "key": "Unnamed_Village",
+    "name": "Unnamed Village",
+    "title": "24: Unnamed village",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/Unnamed_Village"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.2666015625,
+     21.94304553343818
+    ]
+   },
+   "properties": {
+    "key": "Lychester_Keep",
+    "name": "Lychester Keep",
+    "title": "25: Lord Lychester's Keep",
+    "wiki_url": "https://awoiaf.westeros.org/index.php/House_Lychester"
+   }
+  }
+ ]
+}

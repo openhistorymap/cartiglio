@@ -1,0 +1,52 @@
+{
+  "size": 3,
+  "name": "Planetos",
+  "url": "/planetos",
+  "date": 298,
+  "mode": "local",
+  "connection": {
+    "db": "planetos"
+  },
+  "base": {
+    "zoom": 4,
+    "lat": 30,
+    "lng": -10
+  },
+  "tags": [
+    "asoiaf",
+    "got",
+    "westeros",
+    "essos",
+    "fantasy",
+    "rpg"
+  ],
+  "copyright": "A Song of Ice and Fire and its world are the property of George R. R. Martin. Unofficial fan-made map, not affiliated with or endorsed by the rights holders.",
+  "description": "Planetos, the world of A Song of Ice and Fire: Westeros, Essos, Sothoryos and Ulthos. Date: 298 AC (After Aegon's Conquest).",
+  "sources": [
+    {
+      "name": "planetos",
+      "label": "Planetos Map",
+      "attribution": "fan cartography (CC-BY-SA where applicable)",
+      "copyright": "The property of all concepts in Planetos is of George R. R. Martin",
+      "basepath": "/data/planetos/raw/planetos"
+    }
+  ],
+  "wikis": {
+    "awoiaf": {
+      "slug": "awoiaf",
+      "name": "A Wiki of Ice and Fire",
+      "world": "planetos",
+      "description": "The authoritative book-canon wiki for A Song of Ice and Fire",
+      "type": "wiki",
+      "base": "https://awoiaf.westeros.org/"
+    },
+    "gameofthrones": {
+      "slug": "gameofthrones",
+      "name": "Game of Thrones Wiki",
+      "world": "planetos",
+      "description": "TV adaptation canon wiki (HBO Game of Thrones / House of the Dragon)",
+      "type": "wiki",
+      "base": "https://gameofthrones.fandom.com/"
+    }
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "version": 8,
+  "name": "Planetos",
+  "metadata": {
+    "maputnik:license": "https://github.com/maputnik/osm-liberty/blob/gh-pages/LICENSE.md",
+    "maputnik:renderer": "mbgljs",
+    "openmaptiles:version": "3.x",
+    "ofm": {
+      "parentMap": null,
+      "parentLocation": [
+        0,
+        0
+      ],
+      "copyright": "A Song of Ice and Fire and its world are the property of George R. R. Martin. Unofficial fan-made map, not affiliated with or endorsed by the rights holders.",
+      "description": "Planetos, the world of A Song of Ice and Fire: Westeros, Essos, Sothoryos and Ulthos. Date: 298 AC (After Aegon's Conquest).",
+      "sources": [
+        {
+          "name": "planetos",
+          "label": "Planetos Map",
+          "attribution": "Tiles: quartermaester.info / theMountainGoat / Cartographer's Guild. Data: A Wiki of Ice and Fire.",
+          "copyright": "The property of all concepts in Planetos is of George R. R. Martin",
+          "basepath": "/data/planetos/raw"
+        }
+      ],
+      "togglable": [
+        {
+          "label": "Labels",
+          "name": "labels",
+          "layers": [
+            "planetos-raster-labels"
+          ]
+        },
+        {
+          "label": "Regions",
+          "name": "regions",
+          "layers": [
+            "regions-fill",
+            "regions-outline"
+          ]
+        },
+        {
+          "label": "Locations",
+          "name": "locations",
+          "layers": [
+            "locations-circle",
+            "locations-label"
+          ]
+        },
+        {
+          "label": "Nobility",
+          "name": "nobility",
+          "layers": [
+            "nobility-icon"
+          ]
+        }
+      ]
+    }
+  },
+  "sources": {
+    "planetos_fsm": {
+      "type": "raster",
+      "tiles": [
+        "https://statictiles.fantasymaps.org/planetos/tiles/fsm/{z}/{x}/{y}.jpg"
+      ],
+      "tileSize": 256,
+      "minzoom": 1,
+      "maxzoom": 5,
+      "attribution": "Tiles: quartermaester.info"
+    },
+    "planetos_nat": {
+      "type": "raster",
+      "tiles": [
+        "https://statictiles.fantasymaps.org/planetos/tiles/nat/{z}/{x}/{y}.jpg"
+      ],
+      "tileSize": 256,
+      "minzoom": 1,
+      "maxzoom": 5,
+      "attribution": "Tiles: quartermaester.info"
+    },
+    "locations": {
+      "type": "geojson",
+      "data": "https://statictiles.fantasymaps.org/planetos/locations.geojson"
+    },
+    "regions": {
+      "type": "geojson",
+      "data": "https://statictiles.fantasymaps.org/planetos/regions.geojson"
+    },
+    "nobility": {
+      "type": "geojson",
+      "data": "https://statictiles.fantasymaps.org/planetos/nobility.geojson"
+    },
+    "roads": {
+      "type": "geojson",
+      "data": "https://statictiles.fantasymaps.org/planetos/roads.geojson"
+    },
+    "oceans": {
+      "type": "geojson",
+      "data": "https://statictiles.fantasymaps.org/planetos/oceans.geojson"
+    },
+    "rivers": {
+      "type": "geojson",
+      "data": "https://statictiles.fantasymaps.org/planetos/rivers.geojson"
+    }
+  },
+  "sprite": "",
+  "glyphs": "https://statictiles.fantasymaps.org/fonts/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#7a99b0"
+      }
+    },
+    {
+      "id": "planetos-raster-nolabels",
+      "type": "raster",
+      "source": "planetos_nat",
+      "minzoom": 1,
+      "maxzoom": 5,
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "planetos-raster-labels",
+      "type": "raster",
+      "source": "planetos_fsm",
+      "minzoom": 1,
+      "maxzoom": 5,
+      "paint": {
+        "raster-opacity": 1
+      }
+    },
+    {
+      "id": "regions-fill",
+      "type": "fill",
+      "source": "regions",
+      "paint": {
+        "fill-color": [
+          "coalesce",
+          [
+            "get",
+            "color"
+          ],
+          "#888888"
+        ],
+        "fill-opacity": 0.25
+      }
+    },
+    {
+      "id": "roads",
+      "type": "line",
+      "source": "roads",
+      "paint": {
+        "line-color": [
+          "coalesce",
+          [
+            "get",
+            "color"
+          ],
+          "#444444"
+        ],
+        "line-width": 1.5,
+        "line-opacity": 0.8
+      }
+    },
+    {
+      "id": "rivers",
+      "type": "line",
+      "source": "rivers",
+      "paint": {
+        "line-color": "#0000ff",
+        "line-width": 1.5,
+        "line-opacity": 0.8
+      }
+    },
+    {
+      "id": "regions-outline",
+      "type": "line",
+      "source": "regions",
+      "paint": {
+        "line-color": [
+          "coalesce",
+          [
+            "get",
+            "color"
+          ],
+          "#444444"
+        ],
+        "line-width": 1.5,
+        "line-opacity": 0.8
+      }
+    },
+    {
+      "id": "locations-circle",
+      "type": "circle",
+      "source": "locations",
+      "paint": {
+        "circle-radius": 3,
+        "circle-color": "#1a1a1a",
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 1
+      }
+    },
+    {
+      "id": "locations-label",
+      "type": "symbol",
+      "source": "locations",
+      "minzoom": 3,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "title"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-size": 11,
+        "text-offset": [
+          0,
+          0.8
+        ],
+        "text-anchor": "top"
+      },
+      "paint": {
+        "text-color": "#1a1a1a",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "nobility-icon",
+      "type": "circle",
+      "source": "nobility",
+      "filter": [
+        "==",
+        [
+          "get",
+          "isGreat"
+        ],
+        true
+      ],
+      "paint": {
+        "circle-radius": 5,
+        "circle-color": "#b03030",
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 1
+      }
+    }
+  ]
+}

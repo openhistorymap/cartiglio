@@ -1,0 +1,35 @@
+[{
+    "asset": "Grass_D_01.jpg",
+    "type": "texture",
+    "weight": -100
+},{
+    "condition": ["snow", "tundra"],
+    "asset": "Snow_01.jpg",
+    "type": "texture",
+    "blur": 5,
+    "weight": -50
+},{
+    "condition": ["forest"],
+    "asset": "Forest_Dark_01.jpg",
+    "type": "texture",
+    "blur": 5,
+    "weight": -40
+},{
+    "condition": ["urban", "city"],
+    "asset": "Gravel_03_B.jpg",
+    "type": "texture",
+    "blur": 5,
+    "weight": -1
+},{
+    "condition": ["castle"],
+    "generate": true,
+    "generate_area": ["urban"],
+    "asset": "Banner_Heraldry_1x2.png",
+    "type": "point",
+    "weight": 90
+},{
+    "condition": ["lights"],
+    "asset": "Lantern_Metal_Brass_F1_1x1.png",
+    "type": "point",
+    "weight": 100
+}]

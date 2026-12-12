@@ -1,0 +1,47 @@
+# Cartiglio's token proxy as a Docker Swarm stack behind Traefik (tools/deploy-proxy.sh deploys it).
+# It needs the GitHub App's client id (below) and its client secret as the external Docker secret
+# `cartiglio_github_client_secret`:
+#   printf %s '<client secret>' | docker secret create cartiglio_github_client_secret -
+# It keeps nothing on disk: no volume.
+version: "3.8"
+
+services:
+  proxy:
+    image: ${PROXY_IMAGE:-cartiglio-proxy:latest}
+    environment:
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:?set GITHUB_CLIENT_ID to the GitHub App client id}
+      GITHUB_CLIENT_SECRET_FILE: /run/secrets/cartiglio_github_client_secret
+      # Where the tool is served from (exact origins; "*" matches one subdomain label).
+      ALLOWED_ORIGINS: https://cartiglio.fantasymaps.org,https://openfantasymap.github.io,http://127.0.0.1:8000,http://localhost:8000
+      # Token exchanges and refreshes per client IP per window, and for everyone per window.
+      RATE_PER_IP: "30"
+      RATE_WINDOW_MS: "3600000"
+      GLOBAL_PER_WINDOW: "2000"
+      # Traefik appends the client address to X-Forwarded-For: trust one hop.
+      TRUST_PROXY_HOPS: "1"
+    secrets:
+      - cartiglio_github_client_secret
+    networks:
+      - traefik-public
+    deploy:
+      replicas: 1                 # the rate limits are kept in memory: do not scale it out
+      restart_policy:
+        condition: any
+      resources:
+        limits:
+          memory: 96M
+      labels:
+        - traefik.enable=true
+        - traefik.docker.network=traefik-public
+        - traefik.http.routers.cartiglio-token.rule=Host(`cartiglio-token.fantasymaps.org`)
+        - traefik.http.routers.cartiglio-token.entrypoints=websecure
+        - traefik.http.routers.cartiglio-token.tls.certresolver=basic
+        - traefik.http.services.cartiglio-token.loadbalancer.server.port=8080
+
+secrets:
+  cartiglio_github_client_secret:
+    external: true
+
+networks:
+  traefik-public:
+    external: true

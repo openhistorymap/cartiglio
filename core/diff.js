@@ -1,3 +1,5 @@
+import { sortedJSON, roundGeometry } from './format.js';
+
 // Line diffs (Myers' O(ND) algorithm) as unified-diff hunks: used to show what a commit will change
 // before it is made, and by the mock GitHub API for its compare endpoint.
 
@@ -54,9 +56,10 @@ export function unifiedDiff(a, b, context = 3) {
 }
 
 // A GeoJSON-aware summary between two versions of a layer: features added, removed and changed by id.
-export function featureDiff(oldFC, newFC) {
-  const o = new Map((oldFC?.features || []).map((f) => [String(f.id), JSON.stringify([f.properties, f.geometry])]));
-  const n = new Map((newFC?.features || []).map((f) => [String(f.id), JSON.stringify([f.properties, f.geometry])]));
+export function featureDiff(oldFC, newFC, precision = 7) {
+  const key = (f) => sortedJSON([f.properties || {}, roundGeometry(f.geometry, precision)]);
+  const o = new Map((oldFC?.features || []).map((f) => [String(f.id), key(f)]));
+  const n = new Map((newFC?.features || []).map((f) => [String(f.id), key(f)]));
   const added = [], removed = [], changed = [];
   for (const [id, v] of n) { if (!o.has(id)) added.push(id); else if (o.get(id) !== v) changed.push(id); }
   for (const id of o.keys()) if (!n.has(id)) removed.push(id);

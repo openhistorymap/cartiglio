@@ -116,9 +116,12 @@ export function makeTransformer(gcps, type = 'affine') {
   return { type: fwd.type, toGeo, toPixel, residuals, rmse, loo };
 }
 
-// Pick the transformation automatically: the spline only when there are enough points and the
-// affine fit leaves large residuals.
-export function suggestType(gcps, threshold = 15) {
+// Pick the transformation automatically: the spline only when there are enough points and it
+// predicts left-out points better than the affine fit does.
+export function suggestType(gcps) {
   if (gcps.length < 6) return 'affine';
-  try { return makeTransformer(gcps, 'affine').rmse > threshold ? 'thinPlateSpline' : 'affine'; } catch { return 'affine'; }
+  try {
+    const a = makeTransformer(gcps, 'affine'), t = makeTransformer(gcps, 'thinPlateSpline');
+    return t.loo !== null && a.loo !== null && t.loo < a.loo * 0.8 ? 'thinPlateSpline' : 'affine';
+  } catch { return 'affine'; }
 }

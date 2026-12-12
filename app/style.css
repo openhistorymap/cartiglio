@@ -108,6 +108,9 @@ button.danger { color: var(--warn); }
 .guide li .what { flex: 1; }
 .guide li .what small { display: block; font-weight: 400; color: var(--muted); }
 .guide li button { font-size: 12px; padding: 2px 8px; }
+.guide.collapsed { width: auto; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.guide .chip { background: var(--accent); color: #fff; border-color: var(--accent); border-radius: 16px; padding: 6px 14px; box-shadow: var(--shadow); font-weight: 600; }
+.guide { user-select: none; }
 .guide .close { position: absolute; right: 8px; top: 6px; border: 0; background: transparent; font-size: 16px; }
 
 /* panel */
@@ -199,3 +202,6 @@ dialog .lead { color: var(--muted); margin: 0 0 16px; font-size: 15px; max-width
   .actions #newBtn, .actions #langBtn { display: none; }
   .timebar .check:not(:first-of-type) { display: none; }
 }
+/* with the scan beside the map, the guide sits over the map, not the scan */
+.scanpane:not([hidden]) ~ .guide { left: calc(46% + 12px); }
+@media (max-width: 900px) { .scanpane:not([hidden]) ~ .guide { left: calc(50% + 8px); } }

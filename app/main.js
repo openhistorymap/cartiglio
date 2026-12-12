@@ -1,7 +1,7 @@
 // Cartiglio: wiring the parts together.
 import { S, on, emit, toast, hint, download } from './state.js';
 import { t, setLang, applyI18n, lang } from './i18n.js';
-import { initMap, map, rebuild, refreshData, applyTime, applyTerrain, refreshSelection, drawPaintOverlay, setDiff } from './map.js';
+import { initMap, map, rebuild, refreshData, refreshDem, applyTime, applyTerrain, refreshSelection, drawPaintOverlay, setDiff } from './map.js';
 import { renderToolbar, bindMapEvents, setTool, select, defaultProps } from './tools.js';
 import { renderTabs, renderPanel, showTab, renderHistory, renderDiff, zoomToFeature } from './panels.js';
 import { startDialog, signInDialog, openRepoDialog, saveDialog, conflictDialog, confirmDialog, closeDialog } from './dialogs.js';
@@ -67,8 +67,14 @@ function updateChrome() {
   kb.textContent = t(w.kind === 'historical' ? 'kindHistorical' : 'kindFantasy');
   kb.className = 'badge ' + w.kind;
   document.getElementById('originLabel').textContent = S.origin ? `${S.origin.owner}/${S.origin.repo} · ${S.origin.branch}` : t('notSavedYet');
-  const n = saveWorld(w).length;
+  // count files to commit only once there is something of the user's in them
+  const hasWork = [...w.layers.values()].some((l) => l.fc.features.length) || [...w.rasters.values()].some((r) => r.dirty) || !!w.dem || !!w.georef;
+  const n = hasWork ? saveWorld(w).length : 0;
   document.getElementById('dirtyCount').textContent = n ? String(n) : '';
+  const nameEl = document.getElementById('worldName');
+  nameEl.size = Math.max(12, Math.min(40, (w.manifest.name || '').length + 2));
+  for (const id of ['hillshadeChk', 'terrain3d']) document.getElementById(id).disabled = !w.dem;
+  document.getElementById('contoursChk').disabled = !w.layers.get('contours')?.fc.features.length;
   document.getElementById('undoBtn').disabled = !S.history?.canUndo;
   document.getElementById('redoBtn').disabled = !S.history?.canRedo;
   document.getElementById('accountBtn').textContent = S.auth.login ? `@${S.auth.login}` : t('signIn');
@@ -96,7 +102,7 @@ function buildTerrain({ imported, quiet } = {}) {
     const { result, ms } = terrain.rebuildTerrain(w, { imported });
     S.demResult = result;
     S.demVersion++;
-    rebuild();
+    refreshDem();
     if (!quiet) toast(t('demBuilt', { ms, min: result.stats.min, max: result.stats.max, n: w.features('contours').length }));
     if (result.stats.conflicts.length) toast(t('demConflicts', { n: result.stats.conflicts.length }), 'err');
     emit('data', ['contours']);
@@ -242,7 +248,7 @@ on('set-extent', (b) => {
 on('helpers-changed', () => { renderToolbar(); renderTabs(); renderPanel(); });
 on('restyle', () => rebuild());
 on('time-range', setupTime);
-on('source-changed', () => { renderGuide(); });
+on('source-changed', () => { renderGuide(); setupTime(); });
 
 // guide buttons
 on('guide-go', (go) => {
@@ -440,7 +446,8 @@ on('export', async (o) => {
       download(`${name}.${o.kind}`, r.xml, 'application/xml');
       S.exportedOsc = true;
       const box = document.getElementById('ohmCheck');
-      if (box) box.innerHTML = `<div class="${missing ? 'warnlist' : 'oklist'}">${t('oscSummary', { n: r.data.nodes.length, w: r.data.ways.length, r: r.data.relations.length })}${missing ? ' ' + t('missingDates', { n: missing }) : ''}</div>`;
+      const long = r.data.warnings.length;
+      if (box) box.innerHTML = `<div class="${missing || long ? 'warnlist' : 'oklist'}">${t('oscSummary', { n: r.data.nodes.length, w: r.data.ways.length, r: r.data.relations.length })}${missing ? ' ' + t('missingDates', { n: missing }) : ''}${long ? ' ' + t('longTags', { n: long, keys: [...new Set(r.data.warnings.map((x) => x.key))].join(', ') }) : ''}</div>`;
       renderGuide();
     }
     if (o.kind === 'annotation') download('annotation.json', JSON.stringify(w.georef, null, 2), 'application/json');
@@ -451,12 +458,13 @@ on('export', async (o) => {
 on('start', (kind) => {
   if (kind === 'open') { openRepoDialog(); return; }
   S.keepScan = false;
-  S.guideClosed = false;
+  S.guideClosed = false; S.guideCollapsed = false;
   const w = kind === 'fantasy'
     ? newWorld({ kind, name: lang() === 'it' ? 'Nuovo mondo' : 'New world', seed: Math.floor(Math.random() * 1e6), date: 1 })
     : newWorld({ kind, name: lang() === 'it' ? 'Nuova trascrizione' : 'New transcription', bbox: [11.31, 44.48, 11.37, 44.515] });
   setWorld(w, null);
   if (kind === 'historical') showTab('scan');
+  hint(t('hint_start'));
 });
 
 // ---- chrome -------------------------------------------------------------------------------------------

@@ -32,6 +32,15 @@ export function renderGuide() {
   const el = document.getElementById('guide');
   if (!S.world || S.guideClosed) { el.hidden = true; return; }
   const steps = STEPS[S.world.kind];
+  if (S.guideCollapsed) {
+    const done = steps.filter((x) => x.done()).length;
+    el.innerHTML = `<button type="button" class="chip" id="guideOpen">${t('guideTitle_' + S.world.kind)} · ${done}/${steps.length}</button>`;
+    el.classList.add('collapsed');
+    el.hidden = false;
+    el.querySelector('#guideOpen').addEventListener('click', () => { S.guideCollapsed = false; renderGuide(); });
+    return;
+  }
+  el.classList.remove('collapsed');
   let nextFound = false;
   const items = steps.map((s) => {
     const done = s.done();
@@ -39,8 +48,8 @@ export function renderGuide() {
     if (next) nextFound = true;
     return `<li class="${done ? 'done' : next ? 'next' : ''}"><span class="what">${t('step_' + S.world.kind + '_' + s.id)}<small>${t('step_' + S.world.kind + '_' + s.id + '_help')}</small></span>${done ? '' : `<button type="button" data-go="${s.go}">${t('go')}</button>`}</li>`;
   }).join('');
-  el.innerHTML = `<button type="button" class="close" title="${t('hideGuide')}" id="guideClose">×</button><h3>${t('guideTitle_' + S.world.kind)}</h3><p>${t('guideLead_' + S.world.kind)}</p><ol>${items}</ol>`;
+  el.innerHTML = `<button type="button" class="close" title="${t('hideGuide')}" id="guideClose">–</button><h3>${t('guideTitle_' + S.world.kind)}</h3><p>${t('guideLead_' + S.world.kind)}</p><ol>${items}</ol>`;
   el.hidden = false;
   el.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => emit('guide-go', b.dataset.go)));
-  el.querySelector('#guideClose').addEventListener('click', () => { S.guideClosed = true; el.hidden = true; });
+  el.querySelector('#guideClose').addEventListener('click', () => { S.guideCollapsed = true; renderGuide(); });
 }

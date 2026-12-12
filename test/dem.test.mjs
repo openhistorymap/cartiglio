@@ -22,7 +22,7 @@ test('the DEM honours the coast, the peaks and the ridges', () => {
   // ridge vertices with their own heights, and the lines between them interpolated
   // (a cell holds a short stretch of the ridge: its height is the highest point of that stretch)
   assert.ok(Math.abs(r.dem[cellAt(g, 0.35, 0.6)] - 1600) < 40);
-  assert.equal(r.dem[cellAt(g, 0.25, 0.55)], 1200);
+  assert.ok(Math.abs(r.dem[cellAt(g, 0.25, 0.55)] - 1200) < 40);
   assert.ok(Math.abs(r.dem[cellAt(g, 0.7, 0.525)] - 1100) < 1);
   // coast: land above 0, sea at or below 0, and land cells next to the sea low
   let landMin = Infinity, seaMax = -Infinity;

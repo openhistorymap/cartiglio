@@ -2,7 +2,7 @@
 // its contours, run the procedural helpers, import real elevation.
 import { buildDEM, DEM_DEFAULTS } from '../core/dem.js';
 import { contours } from '../core/contours.js';
-import { rasterizePolygons, resample, sameGrid, makeGrid, toLonLat, toGrid } from '../core/grid.js';
+import { rasterizePolygons, resample, sameGrid, makeGrid, toLonLat, toGrid, blur } from '../core/grid.js';
 import { coastFromMask, biomesFromClimate, forestsFromDensity, springRiver, routeRoad, riverMaskOf } from '../core/procgen.js';
 import { decodePNG } from '../core/png.js';
 import { readGeoTIFF } from '../core/geotiff.js';
@@ -84,8 +84,15 @@ export function generateCoast(world) {
 
 export function generateBiomes(world, demResult) {
   const g = world.paintGrid();
-  const rain = onGrid(world, 'rain', g) || new Float32Array(g.width * g.height).fill(0.5);
-  const warmth = onGrid(world, 'warmth', g) || new Float32Array(g.width * g.height).fill(0.55);
+  // unpainted cells (exactly 0) take a temperate default; the rasters are softened a little so
+  // brush strokes do not leave seams
+  const prep = (name, dflt) => {
+    const r = onGrid(world, name, g);
+    const out = new Float32Array(g.width * g.height);
+    for (let i = 0; i < out.length; i++) out[i] = r && r[i] > 0.001 ? r[i] : dflt;
+    return blur(out, g.width, g.height, 2, 2);
+  };
+  const rain = prep('rain', 0.5), warmth = prep('warmth', 0.55);
   const land = landMask(world, g);
   const dem = world.dem ? (sameGrid(world.dem.grid, g) ? world.dem.data : resample(world.dem.grid, world.dem.data, g)) : null;
   return biomesFromClimate({ grid: g, rain, warmth, land, dem, seed: world.manifest.seed, precision: world.precision, landFeatures: world.features('land').filter((f) => /Polygon/.test(f.geometry?.type || '')) });

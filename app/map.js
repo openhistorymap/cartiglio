@@ -9,6 +9,9 @@ import { linearParts } from '../core/topology.js';
 import config from './config.js';
 
 export let map = null;
+// true once the current style is set up (sources and layers exist); tiles may still be loading
+let ready = false;
+const isReady = () => !!map && ready;
 const FONT = { reg: ['Noto Sans Regular'], it: ['Noto Sans Italic'], bold: ['Open Sans Semibold'] };
 
 export const PALETTES = {
@@ -39,6 +42,9 @@ function makePattern(id) {
   } else if (id === 'trees') {
     g.fillStyle = 'rgba(40,60,30,.75)';
     for (const [x, y] of [[3, 4], [11, 3], [7, 10], [14, 12], [2, 13]]) { g.beginPath(); g.arc(x, y, 1.4, 0, 7); g.fill(); }
+  } else if (id === 'peak') {
+    g.fillStyle = '#7a5c38'; g.strokeStyle = '#fff6df'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(8, 2); g.lineTo(15, 14); g.lineTo(1, 14); g.closePath(); g.fill(); g.stroke();
   } else return;
   map.addImage(id, g.getImageData(0, 0, size, size), { pixelRatio: id === 'paper' ? 1 : 1 });
 }
@@ -143,7 +149,7 @@ export function buildStyle() {
   if (has('oceans')) add({ id: 'lakes-line', type: 'line', source: src('oceans'), paint: { 'line-color': P.coast, 'line-width': 0.8 } }, null, ['all', poly, ['==', ['get', 'class'], 'lake']]);
   if (has('rivers')) {
     const wdt = ['coalesce', ['to-number', ['get', 'width']], 4];
-    add({ id: 'rivers-line', type: 'line', source: src('rivers'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': P.river, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 3, ['*', 0.12, wdt], 8, ['*', 0.5, wdt], 13, ['*', 2.5, wdt]] } }, 'rivers', line);
+    add({ id: 'rivers-line', type: 'line', source: src('rivers'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': P.river, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 3, ['max', 0.6, ['*', 0.04, wdt]], 8, ['max', 1, ['*', 0.18, wdt]], 13, ['*', 1.6, wdt]] } }, 'rivers', line);
     add({ id: 'rivers-label', type: 'symbol', source: src('rivers'), layout: { 'symbol-placement': 'line', 'text-field': ['coalesce', ['get', 'name'], ''], 'text-font': FONT.it, 'text-size': 11 }, paint: { 'text-color': P.river, 'text-halo-color': P.halo, 'text-halo-width': 1.2 } }, null, line);
   }
   if (has('roads')) {
@@ -157,7 +163,7 @@ export function buildStyle() {
   if (has('mountains')) {
     add({ id: 'mountains-ridge', type: 'line', source: src('mountains'), layout: { 'line-cap': 'round' }, paint: { 'line-color': P.accent, 'line-width': 1.6, 'line-dasharray': [0.5, 2] } }, 'mountains', line);
     add({ id: 'mountains-area', type: 'fill', source: src('mountains'), paint: { 'fill-color': P.accent, 'fill-opacity': 0.08 } }, 'mountains', poly);
-    add({ id: 'mountains-peak', type: 'symbol', source: src('mountains'), layout: { 'text-field': ['format', '▲', { 'font-scale': 1.1 }, ['case', ['has', 'name'], ['concat', '\n', ['get', 'name']], ''], {}, ['case', ['has', 'ele'], ['concat', '\n', ['to-string', ['get', 'ele']], ' m'], ''], { 'font-scale': 0.8 }], 'text-font': FONT.reg, 'text-size': 12, 'text-allow-overlap': true, 'text-line-height': 1.1 }, paint: { 'text-color': P.accent, 'text-halo-color': P.halo, 'text-halo-width': 1.2 } }, 'mountains', point);
+    add({ id: 'mountains-peak', type: 'symbol', source: src('mountains'), layout: { 'icon-image': 'peak', 'icon-allow-overlap': true, 'text-field': ['concat', ['coalesce', ['get', 'name'], ''], ['case', ['all', ['has', 'name'], ['has', 'ele']], '\n', ''], ['case', ['has', 'ele'], ['concat', ['to-string', ['get', 'ele']], ' m'], '']], 'text-font': FONT.it, 'text-size': 11, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-optional': true }, paint: { 'text-color': P.accent, 'text-halo-color': P.halo, 'text-halo-width': 1.2 } }, 'mountains', point);
   }
   // any other layer of the world
   const known = new Set(['oceans', 'land', 'biomes', 'landuse', 'forests', 'contours', 'regions', 'boundaries', 'water', 'buildings', 'rivers', 'roads', 'walls', 'mountains', 'locations', 'places']);
@@ -189,7 +195,7 @@ export function buildStyle() {
     { id: 'draft-line', type: 'line', source: 'draft', filter: ['!', point], paint: { 'line-color': '#1971c2', 'line-width': 2, 'line-dasharray': [2, 1] } },
     { id: 'draft-point', type: 'circle', source: 'draft', filter: point, paint: { 'circle-radius': ['match', ['get', 'kind'], 'brush', ['get', 'r'], 4], 'circle-color': ['match', ['get', 'kind'], 'brush', 'rgba(25,113,194,0.08)', '#1971c2'], 'circle-stroke-color': '#1971c2', 'circle-stroke-width': ['match', ['get', 'kind'], 'snap', 3, 1] } },
     { id: 'handles-mid', type: 'circle', source: 'handles', filter: ['==', ['get', 'kind'], 'm'], paint: { 'circle-radius': 3.5, 'circle-color': '#ffffff', 'circle-stroke-color': '#d9480f', 'circle-stroke-width': 1, 'circle-opacity': 0.8 } },
-    { id: 'handles-v', type: 'circle', source: 'handles', filter: ['==', ['get', 'kind'], 'v'], paint: { 'circle-radius': ['case', ['get', 'shared'], 6, 5], 'circle-color': ['case', ['get', 'active'], '#d9480f', ['get', 'shared'], '#ffd8a8', '#ffffff'], 'circle-stroke-color': '#d9480f', 'circle-stroke-width': 1.5 } },
+    { id: 'handles-v', type: 'circle', source: 'handles', filter: ['==', ['get', 'kind'], 'v'], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, ['case', ['get', 'shared'], 3.5, 2.5], 10, ['case', ['get', 'shared'], 6, 5]], 'circle-color': ['case', ['get', 'active'], '#d9480f', ['get', 'shared'], '#ffd8a8', '#ffffff'], 'circle-stroke-color': '#d9480f', 'circle-stroke-width': 1.5 } },
     { id: 'gcps-circle', type: 'circle', source: 'gcps', paint: { 'circle-radius': 9, 'circle-color': ['case', ['get', 'pending'], '#f59f00', '#1971c2'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } },
     { id: 'gcps-label', type: 'symbol', source: 'gcps', layout: { 'text-field': ['get', 'n'], 'text-font': FONT.bold, 'text-size': 11, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } },
   );
@@ -198,7 +204,7 @@ export function buildStyle() {
 
 // ---- data refresh -------------------------------------------------------------------------------
 export function refreshData(names) {
-  if (!map || !S.world || !map.isStyleLoaded()) return;
+  if (!S.world || !isReady()) return;
   const all = names || [...new Set([...S.world.schema().map((d) => d.name), ...S.world.layers.keys()])];
   for (const n of all) {
     const s = map.getSource('L:' + n);
@@ -213,7 +219,7 @@ export function timeFilter() {
   return ['all', ['<=', ['get', '__s'], S.date], ['>', ['get', '__e'], S.date]];
 }
 export function applyTime() {
-  if (!map?.isStyleLoaded()) return;
+  if (!isReady()) return;
   const tf = timeFilter();
   for (const { id } of FEATURE_LAYERS) {
     const b = baseFilter.get(id);
@@ -227,7 +233,7 @@ export function applyTime() {
 }
 
 export function applyVisibility() {
-  if (!map?.isStyleLoaded()) return;
+  if (!isReady()) return;
   for (const l of map.getStyle().layers) {
     const src = l.source || '';
     if (!src.startsWith('L:')) continue;
@@ -237,10 +243,12 @@ export function applyVisibility() {
 
 export function rebuild() {
   if (!map) return;
+  ready = false;
   map.setStyle(buildStyle(), { diff: false });
   map.once('styledata', () => {
     const wait = () => {
-      if (!map.isStyleLoaded()) { setTimeout(wait, 30); return; }
+      if (!map.style?._loaded) { setTimeout(wait, 30); return; }
+      ready = true;
       refreshData(); applyTime(); applyVisibility(); applyTerrain(); refreshOverlays();
       emit('styled');
     };
@@ -248,8 +256,17 @@ export function rebuild() {
   });
 }
 
+// A new DEM: point the raster-dem sources at fresh tile URLs instead of rebuilding the style.
+export function refreshDem() {
+  if (!isReady() || !map.getSource('dem') || !S.world?.dem) { rebuild(); return; }
+  const url = [`cartodem://${S.demVersion}/{z}/{x}/{y}`];
+  map.getSource('dem').setTiles(url);
+  map.getSource('dem-hs').setTiles(url);
+  refreshData(['contours']);
+}
+
 export function applyTerrain() {
-  if (!map?.isStyleLoaded()) return;
+  if (!isReady()) return;
   if (S.terrain3d && map.getSource('dem')) {
     map.setTerrain({ source: 'dem', exaggeration: S.world?.kind === 'historical' ? 2 : 1.4 });
     if (map.getPitch() < 30) map.easeTo({ pitch: 60, duration: 600 });
@@ -261,18 +278,20 @@ export function applyTerrain() {
 
 // ---- selection, handles, draft --------------------------------------------------------------------
 export function refreshSelection() {
-  if (!map?.isStyleLoaded()) return;
+  if (!isReady()) return;
   const sel = S.selection && S.world?.features(S.selection.layer).find((f) => f.id === S.selection.id);
   map.getSource('sel')?.setData({ type: 'FeatureCollection', features: sel ? [{ type: 'Feature', properties: {}, geometry: sel.geometry }] : [] });
   const hs = [];
   if (sel && S.tool === 'select' && sel.geometry && sel.geometry.type !== 'Point') {
     const counts = S.topo ? vertexShareCounts(sel) : new Map();
+    const total = linearParts(sel.geometry).reduce((a, p) => a + p.coords.length, 0);
+    const dense = total > 400;
     for (const part of linearParts(sel.geometry)) {
       const n = part.closed ? part.coords.length - 1 : part.coords.length;
       for (let i = 0; i < n; i++) {
         const k = S.topo.key(part.coords[i]);
         hs.push({ type: 'Feature', properties: { kind: 'v', key: k, shared: (counts.get(k) || 0) > 1, active: S.vertex === k }, geometry: { type: 'Point', coordinates: part.coords[i] } });
-        if (i + 1 < part.coords.length) {
+        if (!dense && i + 1 < part.coords.length) {
           const a = part.coords[i], b = part.coords[i + 1];
           hs.push({ type: 'Feature', properties: { kind: 'm', a: k, b: S.topo.key(b) }, geometry: { type: 'Point', coordinates: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] } });
         }

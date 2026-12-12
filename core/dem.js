@@ -13,7 +13,7 @@ import { distToSegment } from './topology.js';
 
 export const DEM_DEFAULTS = {
   baseRise: 45,        // land height in m at 1 km from the coast grows as baseRise * sqrt(km)
-  spread: 9,           // horizontal metres of mountain flank per metre of height
+  spread: 15,          // horizontal metres of mountain flank per metre of height
   noise: 0.35,         // relief noise strength (0 = none)
   noiseScale: 18,      // noise feature size in cells
   smooth: 2,           // smoothing passes before the noise
@@ -132,6 +132,7 @@ export function buildDEM(input) {
   // hard constraints: peaks and ridges
   const fixed = new Float32Array(N).fill(NaN);
   const M = new Float32Array(N);
+  const E = new Float32Array(N); // the height of the constraint that shapes each cell
   const sources = [];
   for (const p of input.peaks || []) sources.push({ coords: [[p.lon, p.lat]], eles: [p.ele] });
   for (const r of input.ridges || []) sources.push({ coords: r.coords.map((c) => [c[0], c[1]]), eles: r.coords.map((c) => (c.length > 2 && Number.isFinite(c[2]) ? c[2] : r.ele)) });
@@ -158,7 +159,7 @@ export function buildDEM(input) {
           const r = Math.max(3, (e * o.spread) / cell);
           const v = e * falloff(d / r);
           const idx = j * W + i;
-          if (v > M[idx]) M[idx] = v;
+          if (v > M[idx]) { M[idx] = v; E[idx] = e; }
         }
       }
       // the cells on the line itself are fixed
@@ -182,7 +183,9 @@ export function buildDEM(input) {
   for (let i = 0; i < N; i++) {
     if (!land[i]) continue;
     let v = o.baseRise * Math.sqrt(dLand[i] / 1000);
-    if (M[i] > v) v = M[i];
+    // mountain flanks come down to the shore over the last few kilometres
+    const m = M[i] * smoothstep(dLand[i] / 6000);
+    if (m > v) v = m;
     if (P && PW && PW[i] > 0) v += (P[i] - v) * Math.min(1, PW[i]) * 0.85;
     h[i] = v;
   }
@@ -207,6 +210,8 @@ export function buildDEM(input) {
   }
   for (let i = 0; i < N; i++) {
     if (land[i]) {
+      // relief noise never lifts a flank above the ridge or peak it belongs to
+      if (E[i] > 0 && h[i] > E[i] - 1) h[i] = E[i] - 1;
       if (isFixed(i)) h[i] = fixed[i];
       if (h[i] < 0.5) h[i] = 0.5;
     } else if (o.bathymetry) {

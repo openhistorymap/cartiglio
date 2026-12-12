@@ -87,7 +87,12 @@ export function buildOSM(features, { source, sourceName, precision = 7 } = {}) {
     const type = tags.boundary ? 'boundary' : 'multipolygon';
     relations.push({ id: --rid, members, tags: { type, ...tags } });
   });
-  return { nodes, ways, relations };
+  // OSM limits keys and values to 255 characters: report the ones that are longer
+  const warnings = [];
+  for (const el of [...nodes, ...ways, ...relations]) {
+    for (const [k, v] of Object.entries(el.tags)) if (k.length > 255 || v.length > 255) warnings.push({ id: el.id, key: k, length: v.length });
+  }
+  return { nodes, ways, relations, warnings };
 }
 
 function elementsXML(data, { precision = 7, changeset } = {}) {

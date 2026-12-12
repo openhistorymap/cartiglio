@@ -75,6 +75,9 @@ test('osmChange: well-formed, ordered, every reference resolved, shared borders 
   assert.equal(tagsOf(rels[1]).type, 'multipolygon');
   assert.ok(rels[1].children.some((c) => c.attrs.role === 'inner'), 'the hole is an inner member');
   assert.equal(data.relations.length, 2);
+  assert.deepEqual(data.warnings, []);
+  const long = toOsmChange([{ id: 'x', properties: { name: 'x', source: 'https://example.org/' + 'a'.repeat(300) }, geometry: { type: 'Point', coordinates: [11, 44] } }]);
+  assert.equal(long.data.warnings[0].key, 'source', 'values over 255 characters are reported');
 });
 
 test('JOSM .osm with the same data', () => {

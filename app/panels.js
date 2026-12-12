@@ -214,9 +214,9 @@ function scanTab(el) {
   const gcpRows = (sc?.gcps || []).map((g, i) => `<tr><td>${i + 1}</td><td>${g.resource.map((v) => Math.round(v)).join(', ')}</td><td>${g.geo.map((v) => v.toFixed(5)).join(', ')}</td><td>${tr ? tr.residuals[i].toFixed(1) + ' m' : ''}</td><td><button type="button" class="icon danger" data-delgcp="${i}">×</button></td></tr>`).join('');
   el.innerHTML = `
     <h4>1 · ${t('loadScan')}</h4><p class="small">${t('loadScanHelp')}</p>
-    <div class="row"><input type="url" id="scanUrl" placeholder="https://…/info.json, manifest or image" value="${esc(sc?.url || src.iiif || '')}"><button type="button" id="loadScan" class="primary">${t('load')}</button></div>
+    <div class="row"><input type="url" id="scanUrl" placeholder="https://…/info.json, manifest or image" value="${esc(sc?.url || src.iiif || '')}"><button type="button" id="loadScan" class="primary">${t('loadScanBtn')}</button></div>
     <div class="row"><input type="file" id="scanFile" accept="image/*"></div>
-    <div class="row"><input type="url" id="annUrl" placeholder="${t('allmapsPlaceholder')}"><button type="button" id="loadAnn">${t('load')}</button></div>
+    <div class="row"><input type="url" id="annUrl" placeholder="${t('allmapsPlaceholder')}"><button type="button" id="loadAnn">${t('loadAnnBtn')}</button></div>
     <h4>2 · ${t('citeMap')}</h4>
     <div class="field"><label>${t('title')}</label><input id="srcTitle" value="${esc(src.title || '')}"></div>
     <div class="field"><label>${t('author')}</label><input id="srcAuthor" value="${esc(src.author || '')}"></div>
@@ -225,7 +225,7 @@ function scanTab(el) {
     <div class="field"><label>${t('licence')}</label><input id="srcLicence" value="${esc(src.licence || '')}" placeholder="Public domain"></div>
     <p class="muted small">${t('citeHelp')}</p>
     <h4>3 · ${t('controlPoints')}</h4><p class="small">${t('gcpSteps')}</p>
-    <div class="btns"><button type="button" id="gcpTool" class="${S.tool === 'gcp' ? 'primary' : ''}">${t('tool_gcp')}</button><button type="button" id="togglePane">${document.getElementById('scanPane').hidden ? t('showScan') : t('hideScan')}</button></div>
+    <div class="btns"><button type="button" id="gcpTool" class="${S.tool === 'gcp' ? 'primary' : ''}">${t('startPinning')}</button><button type="button" id="togglePane">${document.getElementById('scanPane').hidden ? t('showScan') : t('hideScan')}</button></div>
     <div class="row"><input id="findPlace" placeholder="${t('findPlace')}"><button type="button" id="findBtn">${t('find')}</button></div>
     <table class="gcps"><tr><th>#</th><th>${t('pixel')}</th><th>lon, lat</th><th>${t('residual')}</th><th></th></tr>${gcpRows}</table>
     ${sc?.pending ? `<p class="small" style="color:#b35c00">${sc.pending.resource ? t('pendingPixel') : t('pendingGeo')}</p>` : ''}

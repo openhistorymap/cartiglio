@@ -75,10 +75,18 @@ const ll = (e) => [e.lngLat.lng, e.lngLat.lat];
 
 function featureLayersAt(point, pad = 5) {
   const ids = (map.getStyle().layers || []).filter((l) => (l.source || '').startsWith('L:') && l.type !== 'symbol').map((l) => l.id);
-  const hits = map.queryRenderedFeatures([[point.x - pad, point.y - pad], [point.x + pad, point.y + pad]], { layers: ids });
-  // prefer points, then lines, then the smallest areas
+  const hits = map.queryRenderedFeatures([[point.x - pad, point.y - pad], [point.x + pad, point.y + pad]], { layers: ids })
+    .filter((h) => !S.hidden.has(h.properties.__layer) && h.properties.__layer !== 'contours');
+  // prefer points, then lines, then the smallest areas (the sea last)
+  const area = (h) => {
+    const f = S.world.features(h.properties.__layer).find((x) => String(x.id) === h.properties.__id);
+    try { return f ? globalThis.turf.area(f) : Infinity; } catch { return Infinity; }
+  };
   const rank = (f) => (f.geometry.type.includes('Point') ? 0 : f.geometry.type.includes('Line') ? 1 : 2);
-  return hits.filter((h) => !S.hidden.has(h.properties.__layer)).sort((a, b) => rank(a) - rank(b));
+  const seen = new Set();
+  const uniq = hits.filter((h) => { const k = h.properties.__layer + '/' + h.properties.__id; if (seen.has(k)) return false; seen.add(k); return true; });
+  const areas = new Map(uniq.filter((h) => rank(h) === 2).map((h) => [h, area(h)]));
+  return uniq.sort((a, b) => rank(a) - rank(b) || (areas.get(a) ?? 0) - (areas.get(b) ?? 0));
 }
 
 export function defaultProps(base) {
@@ -264,6 +272,7 @@ function onDown(e) {
   const sel = S.world.features(S.selection.layer).find((f) => f.id === S.selection.id);
   if (!sel) return;
   const p = e.point;
+  if (!map.getLayer('handles-v') || !map.getLayer('handles-m')) return;
   const hs = map.queryRenderedFeatures([[p.x - 7, p.y - 7], [p.x + 7, p.y + 7]], { layers: ['handles-v', 'handles-m'] });
   if (sel.geometry.type === 'Point') {
     const sp = map.project(sel.geometry.coordinates);
@@ -359,7 +368,7 @@ async function onClick(e) {
   if (!S.world || drag) return;
   const tool = S.tool;
   if (tool === 'select') {
-    const hv = map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ['handles-v'] });
+    const hv = map.getLayer('handles-v') ? map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ['handles-v'] }) : [];
     if (hv.length && S.selection) { S.vertex = hv[0].properties.key; refreshSelection(); return; }
     const hits = featureLayersAt(e.point);
     if (hits.length) select(hits[0].properties.__layer, hits[0].properties.__id);

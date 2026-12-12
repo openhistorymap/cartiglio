@@ -129,7 +129,7 @@ export class World {
 export function newWorld({ kind = 'fantasy', name = 'New world', bbox, date, seed, source } = {}) {
   const w = new World();
   w.kind = kind;
-  const box = bbox || (kind === 'fantasy' ? [-10, -8, 10, 8] : [11.31, 44.48, 11.37, 44.51]);
+  const box = bbox || (kind === 'fantasy' ? [-3, -2, 3, 2] : [11.31, 44.48, 11.37, 44.51]);
   const pg = gridFor(box, 384 * 384), tg = gridFor(box, 512 * 512);
   w.manifest = {
     cartiglio: 1, kind, name, layout: kind === 'fantasy' ? 'ofm' : 'layers', precision: kind === 'fantasy' ? 6 : 7,

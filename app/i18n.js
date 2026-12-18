@@ -132,6 +132,12 @@ const EN = {
   notFound: 'Not found.', signedIn: 'Signed in.', signInFailed: 'Sign-in failed.', demoOn: 'Demo GitHub on: nothing leaves this page.', opened: 'Opened {repo}: {n} layers.',
   branchExists: 'The branch {branch} exists already: choose another name.', committed: 'Committed {sha}.', committedPR: 'Committed, pull request: {url}', committedRebased: 'Committed {sha} on top of newer changes to other files.',
   prBody: 'Edited with Cartiglio.', undone: 'Undone: {what}', redone: 'Redone: {what}', needDem: 'Build the terrain first.', tooManyTiles: '{n} tiles is too many: make the terrain area smaller.', tilesDone: '{n} tiles, zoom {z0}–{z1}.',
+  // Foundry VTT
+  foundryHelp: 'The frame you see on the map as a scene for Foundry VTT: walls of buildings and city walls, doors and gates, the water’s edge, torches at the gates. In Foundry, with the FantasyMaps Map Canvas module (2.1 or later): Create Scene → From one of our games, then drop the file or paste the code.',
+  foundryScale: 'Grid square', scaleAuto: 'To fit ({scale})', foundryFile: 'Scene file (with this view)', foundryCode: 'Copy the scene code',
+  foundryCopied: 'Scene code copied', foundrySummary: '{size} squares of {scale} · {walls} walls · {doors} doors · {lights} lights',
+  foundryTilted: 'Turn the map north up and flat first: the picture must lie square under the scene.',
+  sw_foundry: 'Export to Foundry', sw_foundry_help: 'Scenes for Foundry VTT from a frame of the map', exportHelpers: 'Exports',
 };
 
 const IT = {
@@ -254,6 +260,12 @@ const IT = {
   notFound: 'Non trovato.', signedIn: 'Accesso eseguito.', signInFailed: 'Accesso non riuscito.', demoOn: 'GitHub di prova attivo: nulla esce da questa pagina.', opened: 'Aperto {repo}: {n} livelli.',
   branchExists: 'Il branch {branch} esiste già: scegli un altro nome.', committed: 'Commit {sha} fatto.', committedPR: 'Commit fatto, pull request: {url}', committedRebased: 'Commit {sha} fatto sopra modifiche più recenti ad altri file.',
   prBody: 'Modificato con Cartiglio.', undone: 'Annullato: {what}', redone: 'Ripetuto: {what}', needDem: 'Prima crea il terreno.', tooManyTiles: '{n} tile sono troppi: riduci l’area del terreno.', tilesDone: '{n} tile, zoom {z0}–{z1}.',
+  // Foundry VTT
+  foundryHelp: 'L’inquadratura che vedi sulla mappa come scena per Foundry VTT: muri degli edifici e mura, porte e porte urbiche, la riva dell’acqua, torce alle porte. In Foundry, con il modulo FantasyMaps Map Canvas (2.1 o successivo): Crea scena → Da uno dei nostri giochi, poi trascina il file o incolla il codice.',
+  foundryScale: 'Quadretto della griglia', scaleAuto: 'Per starci ({scale})', foundryFile: 'File della scena (con questa vista)', foundryCode: 'Copia il codice della scena',
+  foundryCopied: 'Codice della scena copiato', foundrySummary: '{size} quadretti da {scale} · {walls} muri · {doors} porte · {lights} luci',
+  foundryTilted: 'Prima riporta la mappa col nord in alto e senza inclinazione: l’immagine deve stare dritta sotto la scena.',
+  sw_foundry: 'Esporta per Foundry', sw_foundry_help: 'Scene per Foundry VTT da un’inquadratura della mappa', exportHelpers: 'Esportazioni',
 };
 
 const DICTS = { en: EN, it: IT };

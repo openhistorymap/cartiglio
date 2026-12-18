@@ -205,3 +205,6 @@ dialog .lead { color: var(--muted); margin: 0 0 16px; font-size: 15px; max-width
 /* with the scan beside the map, the guide sits over the map, not the scan */
 .scanpane:not([hidden]) ~ .guide { left: calc(46% + 12px); }
 @media (max-width: 900px) { .scanpane:not([hidden]) ~ .guide { left: calc(50% + 8px); } }
+
+/* Export to Foundry: the scene code, to copy */
+.scene-code { width: 100%; box-sizing: border-box; margin-top: 6px; font: 11px/1.35 ui-monospace, monospace; resize: none; word-break: break-all; }

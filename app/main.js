@@ -23,6 +23,8 @@ import { writeCOG } from '../core/geotiff.js';
 import { tilesCovering, terrainTilePNG, nativeZoom } from '../core/terrainrgb.js';
 import { makeZip } from '../core/zip.js';
 import { gridFor } from '../core/grid.js';
+import { toFoundryScene, frameScale } from '../core/foundry.js';
+import { sceneCode, sceneFile, sceneFileName, sceneSummary } from '../core/ofm-scene.js';
 
 // ---- world lifecycle ------------------------------------------------------------------------------
 export function setWorld(world, origin = null, { fit = true } = {}) {
@@ -451,6 +453,36 @@ on('export', async (o) => {
       renderGuide();
     }
     if (o.kind === 'annotation') download('annotation.json', JSON.stringify(w.georef, null, 2), 'application/json');
+    if (o.kind === 'foundry' || o.kind === 'foundry-code') {
+      // The frame is the map as it is on screen: north up and flat, so its picture lies square.
+      if (Math.abs(map.getBearing()) > 0.01 || map.getPitch() > 0.01) throw new Error(t('foundryTilted'));
+      const b = map.getBounds();
+      const bbox = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+      const scene = toFoundryScene(w, { bbox, date: S.allDates ? null : S.date, scale: o.scale, title: w.manifest.name || name });
+      const n = sceneSummary(scene);
+      const box = document.getElementById('fvSummary');
+      if (box) box.textContent = t('foundrySummary', { size: n.size, scale: `${scene.grid.distance} ${scene.grid.units}`, walls: n.walls, doors: n.doors, lights: n.lights });
+      const auto = document.querySelector('#fvScale option[value=""]');
+      if (auto) auto.textContent = t('scaleAuto', { scale: `${frameScale(bbox).scale.distance} ${frameScale(bbox).scale.units}` });
+      if (o.kind === 'foundry') {
+        // The picture is the map as drawn, without the modern reference map (never part of a
+        // transcription); the georeferenced scan, if shown, stays.
+        const ref = map.getLayer('reference') && map.getLayoutProperty('reference', 'visibility') !== 'none';
+        if (ref) map.setLayoutProperty('reference', 'visibility', 'none');
+        map.once('idle', () => {
+          let picture = null;
+          try { picture = map.getCanvas().toDataURL('image/jpeg', 0.88); } catch { /* a tainted canvas: no picture */ }
+          if (ref) map.setLayoutProperty('reference', 'visibility', 'visible');
+          download(sceneFileName(scene), sceneFile(scene, picture), 'application/json');
+        });
+        map.triggerRepaint();
+      } else {
+        const code = await sceneCode(scene);
+        const ta = document.getElementById('fvCode');
+        if (ta) { ta.hidden = false; ta.value = code; }
+        try { await navigator.clipboard.writeText(code); toast(t('foundryCopied')); } catch { ta?.select(); }
+      }
+    }
   } catch (e) { toast(e.message, 'err'); }
 });
 
@@ -509,7 +541,7 @@ async function boot() {
   if (q.has('demo')) await useMock(); else await setupGitHub();
   updateChrome();
   // a hook for scripted demos and tests
-  window.__cartiglio = { S, emit, on, setWorld, setTool, select, terrain, map, loadScan, pickGeo, updateScan, fitView, scanToScreen, showTab, newWorld, saveWorld, refreshData, rebuild };
+  window.__cartiglio = { toFoundryScene, S, emit, on, setWorld, setTool, select, terrain, map, loadScan, pickGeo, updateScan, fitView, scanToScreen, showTab, newWorld, saveWorld, refreshData, rebuild };
   if (!S.world) startDialog();
 }
 boot();

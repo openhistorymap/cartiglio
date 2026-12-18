@@ -26,8 +26,8 @@ export const RASTERS = {
 };
 
 export const DEFAULT_HELPERS = {
-  fantasy: { procedural: true, terrain: true, biomes: true, forests: true, springs: true, autoRoute: true, autoTerrain: true, updateStyle: true, commitTiles: false, numericDates: false, rebaseWhenDisjoint: true },
-  historical: { procedural: false, terrain: false, biomes: false, forests: false, springs: false, autoRoute: false, autoTerrain: false, updateStyle: false, commitTiles: false, numericDates: false, rebaseWhenDisjoint: true },
+  fantasy: { procedural: true, terrain: true, biomes: true, forests: true, springs: true, autoRoute: true, autoTerrain: true, updateStyle: true, commitTiles: false, numericDates: false, rebaseWhenDisjoint: true, foundry: true },
+  historical: { procedural: false, terrain: false, biomes: false, forests: false, springs: false, autoRoute: false, autoTerrain: false, updateStyle: false, commitTiles: false, numericDates: false, rebaseWhenDisjoint: true, foundry: true },
 };
 
 function detectIndent(t) {

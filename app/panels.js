@@ -8,6 +8,7 @@ import { setTool, select } from './tools.js';
 import { map, PALETTES, applyVisibility, setDiff, drawPaintOverlay } from './map.js';
 import { isDirty, saveWorld } from '../core/world.js';
 import { BIOMES } from '../core/procgen.js';
+import { SCALES } from '../core/foundry.js';
 
 const TABS = ['draw', 'feature', 'terrain', 'scan', 'save', 'export', 'settings'];
 const visibleTab = (id) => (id === 'terrain' ? S.world?.kind === 'fantasy' || S.world?.helpers.terrain || S.world?.kind === 'historical' : id === 'scan' ? S.world?.kind === 'historical' || !!S.scan : true);
@@ -307,6 +308,10 @@ function exportTab(el) {
     <div class="row"><input id="ohmComment" placeholder="${t('changesetComment')}" value="${esc(w.manifest.source?.title ? (lang() === 'it' ? 'Trascrizione da ' : 'Transcribed from ') + w.manifest.source.title : '')}"></div>
     <div class="btns"><button type="button" id="expOsc" class="${hist ? 'primary' : ''}">osmChange (.osc)</button><button type="button" id="expOsm">JOSM (.osm)</button></div>
     <div id="ohmCheck"></div>
+    ${w.helpers.foundry !== false ? `<h4>Foundry VTT</h4><p class="small">${t('foundryHelp')}</p>
+    <div class="row"><label class="small" for="fvScale">${t('foundryScale')}</label><select id="fvScale"><option value="">${t('scaleAuto', { scale: '…' })}</option>${SCALES.map((c, i) => `<option value="${i}">${c.distance} ${c.units}</option>`).join('')}</select></div>
+    <div class="btns"><button type="button" id="expFoundry" class="primary">${t('foundryFile')}</button><button type="button" id="expFoundryCode">${t('foundryCode')}</button></div>
+    <p class="small" id="fvSummary"></p><textarea id="fvCode" class="scene-code" rows="3" readonly hidden></textarea>` : ''}
     ${hist ? `<h4>${t('georefAnnotation')}</h4><div class="btns"><button type="button" id="expAnn" ${S.scan?.gcps?.length >= 3 ? '' : 'disabled'}>annotation.json (Allmaps)</button></div>` : ''}`;
   el.querySelector('#expGeojson').addEventListener('click', () => emit('export', { kind: 'geojson', layer: el.querySelector('#expLayer').value }));
   el.querySelector('#expAll').addEventListener('click', () => emit('export', { kind: 'zip' }));
@@ -317,6 +322,9 @@ function exportTab(el) {
   el.querySelector('#expOsc').addEventListener('click', () => emit('export', { kind: 'osc', comment: el.querySelector('#ohmComment').value }));
   el.querySelector('#expOsm').addEventListener('click', () => emit('export', { kind: 'osm', comment: el.querySelector('#ohmComment').value }));
   el.querySelector('#expAnn')?.addEventListener('click', () => emit('export', { kind: 'annotation' }));
+  const fvScale = () => { const v = el.querySelector('#fvScale')?.value; return v === '' || v === undefined ? null : SCALES[Number(v)]; };
+  el.querySelector('#expFoundry')?.addEventListener('click', () => emit('export', { kind: 'foundry', scale: fvScale() }));
+  el.querySelector('#expFoundryCode')?.addEventListener('click', () => emit('export', { kind: 'foundry-code', scale: fvScale() }));
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -327,6 +335,7 @@ function settingsTab(el) {
   el.innerHTML = `
     <h4>${t('helpers')}</h4><div class="switches">${['procedural', 'terrain', 'biomes', 'forests', 'springs', 'autoRoute', 'autoTerrain'].map(sw).join('')}</div>
     <h4>${t('repoFormat')}</h4><div class="switches">${['updateStyle', 'commitTiles', 'rebaseWhenDisjoint'].map(sw).join('')}</div>
+    <h4>${t('exportHelpers')}</h4><div class="switches">${['foundry'].map(sw).join('')}</div>
     <div class="field"><label>${t('precision')}</label><input type="number" id="precision" min="4" max="9" value="${w.precision}"></div>
     <div class="field"><label>${t('layout')}</label><select id="layout"><option value="vertex">${t('layoutVertex')}</option><option value="feature">${t('layoutFeature')}</option></select></div>
     <div class="field"><label>${t('seed')}</label><input type="number" id="seed" value="${w.manifest.seed}"></div>

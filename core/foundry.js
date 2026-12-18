@@ -153,7 +153,7 @@ export function toFoundryScene(world, { bbox, date = null, scale = null, title =
           const ring = poly[0].map(P);
           buildings.push(poly.map((r) => r.map(P)));
           const c = clipRing(ring, W, H);
-          if (c) floors.push({ role: 'floor', poly: c.map(([x, y]) => [r3(x), r3(y)]) });
+          if (c) floors.push({ role: 'stone', poly: c.map(([x, y]) => [r3(x), r3(y)]) });
         }
       } else if (role === 'wall') {
         for (const l of lines(g)) cityWalls.push(l.map(P));

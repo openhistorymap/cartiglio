@@ -59,15 +59,15 @@ test('buildings walled, a door where the street runs in, a gate in the city wall
   assert.ok(d.lights.length >= 1 && d.lights.every((l) => l.kind === 'torch'));
   assert.ok(d.walls.some((w) => w.kind === 'water'), 'the pond\'s edge');
   assert.ok(d.notes.some((n) => n.text === 'Porta San Felice'));
-  assert.ok(d.floors.some((f) => f.role === 'water') && d.floors.some((f) => f.role === 'floor'));
+  assert.ok(d.floors.some((f) => f.role === 'water') && d.floors.some((f) => f.role === 'stone'));
   for (const w of d.walls) assert.ok(w.c.every((v) => v >= -1e-6 && v <= Math.max(...d.size) + 1e-6));
 });
 
 test('a date leaves out what was not there yet', () => {
   const d = toFoundryScene(town({ dated: true }), { bbox: BBOX, date: 1400 });
-  assert.ok(!d.floors.some((f) => f.role === 'floor'), 'the building is later');
+  assert.ok(!d.floors.some((f) => f.role === 'stone'), 'the building is later');
   const all = toFoundryScene(town({ dated: true }), { bbox: BBOX });
-  assert.ok(all.floors.some((f) => f.role === 'floor'));
+  assert.ok(all.floors.some((f) => f.role === 'stone'));
 });
 
 test('what features are, and a frame that is too large or missing', () => {
